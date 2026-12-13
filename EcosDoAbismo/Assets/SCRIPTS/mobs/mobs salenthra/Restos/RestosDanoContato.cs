@@ -34,7 +34,7 @@ public class RestosDanoContato : MonoBehaviour
 
         if (vidaElian != null)
         {
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoDeInimigo(dano, transform);
 
             // NOVO: som do ataque por contato
             if (audioMob != null)

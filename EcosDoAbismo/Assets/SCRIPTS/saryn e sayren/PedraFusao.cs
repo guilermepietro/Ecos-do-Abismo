@@ -57,7 +57,7 @@ public class PedraFusao : MonoBehaviour
         if (vidaElian != null)
         {
             atingiu = true;
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoNaDirecao(dano, 0f);
 
             Destroy(gameObject);
             return;

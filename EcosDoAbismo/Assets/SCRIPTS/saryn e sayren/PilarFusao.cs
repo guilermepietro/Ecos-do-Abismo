@@ -55,6 +55,6 @@ public class PilarFusao : MonoBehaviour
             return;
 
         atingiuElian = true;
-        vidaElian.ReceberDano(dano);
+        vidaElian.ReceberDanoDeOrigem(dano, areaDano.bounds.center);
     }
 }

@@ -51,7 +51,7 @@ public class RakthasSocoHitbox : MonoBehaviour
         if (vida != null)
         {
             atingidos.Add(other.gameObject);
-            vida.ReceberDano(dano);
+            vida.ReceberDanoDeInimigo(dano, transform);
         }
     }
 }

@@ -107,11 +107,9 @@ public class CriaturaAtaque : MonoBehaviour
         {
             if (alvo.CompareTag("Player"))
             {
-                alvo.gameObject.SendMessage(
-                    "ReceberDano",
-                    dano,
-                    SendMessageOptions.DontRequireReceiver
-                );
+                ElianVida vidaElian = alvo.GetComponent<ElianVida>();
+                if (vidaElian != null)
+                    vidaElian.ReceberDanoDeInimigo(dano, transform);
 
                 break;
             }

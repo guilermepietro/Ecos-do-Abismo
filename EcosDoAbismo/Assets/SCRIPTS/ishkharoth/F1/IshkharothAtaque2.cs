@@ -90,7 +90,7 @@ public class IshkharothAtaque2 : MonoBehaviour
             // Cada Elian so recebe dano uma vez por onda.
             if (atingidos.Add(vidaElian))
             {
-                vidaElian.ReceberDano(dano);
+                vidaElian.ReceberDanoDeInimigo(dano, transform);
             }
         }
     }

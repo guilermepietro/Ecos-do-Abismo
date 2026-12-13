@@ -72,9 +72,7 @@ public class ProjetilLua : MonoBehaviour
                     );
             }
 
-            vidaElian.ReceberDano(
-                danoFinal
-            );
+            vidaElian.ReceberDanoNaDirecao(danoFinal, direcao);
 
             Destroy(gameObject);
         }

@@ -60,9 +60,7 @@ public class SalenthraHitboxAtaque2Fase2 : MonoBehaviour
                     );
             }
 
-            vidaElian.ReceberDano(
-                danoFinal
-            );
+            vidaElian.ReceberDanoDeInimigo(danoFinal, transform);
         }
     }
 }

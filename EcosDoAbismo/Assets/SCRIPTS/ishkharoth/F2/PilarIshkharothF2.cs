@@ -99,7 +99,7 @@ public class PilarIshkharothF2 : MonoBehaviour
             // Cada pilar causa dano uma vez por execucao.
             if (atingidos.Add(vidaElian))
             {
-                vidaElian.ReceberDano(dano);
+                vidaElian.ReceberDanoDeOrigem(dano, hitboxPilar.bounds.center);
             }
         }
     }

@@ -29,7 +29,7 @@ public class RakthasContato : MonoBehaviour
 
         if (vidaElian != null)
         {
-            vidaElian.ReceberDano(danoContato);
+            vidaElian.ReceberDanoDeInimigo(danoContato, transform);
             proximoDano = Time.time + cooldownContato;
         }
     }

@@ -83,9 +83,7 @@ public class SalenthraRaioFase2 : MonoBehaviour
                     );
             }
 
-            vidaElian.ReceberDano(
-                danoFinal
-            );
+            vidaElian.ReceberDanoDeInimigo(danoFinal, transform);
         }
     }
 }

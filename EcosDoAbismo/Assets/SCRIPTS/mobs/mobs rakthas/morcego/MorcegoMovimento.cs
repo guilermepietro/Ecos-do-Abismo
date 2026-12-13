@@ -170,7 +170,7 @@ public class MorcegoMovimento : MonoBehaviour
 
             if (vidaDoElian != null)
             {
-                vidaDoElian.ReceberDano(20);
+                vidaDoElian.ReceberDanoNaDirecao(20, direcaoAtaque);
             }
         }
     }

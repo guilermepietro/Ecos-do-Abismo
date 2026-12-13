@@ -52,7 +52,7 @@ if (vidaSalenthra != null)
     danoFinal = vidaSalenthra.CalcularDano(dano);
 }
 
-vidaElian.ReceberDano(danoFinal);
+vidaElian.ReceberDanoNaDirecao(danoFinal, 0f);
 
             DestruirEspada();
         }

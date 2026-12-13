@@ -66,7 +66,7 @@ public class VoragulHitboxAtaque2 : MonoBehaviour
 
                 if (vida != null)
                 {
-                    vida.ReceberDano(dano);
+                    vida.ReceberDanoDeInimigo(dano, transform);
                     elianJaAtingido = true;
                 }
 

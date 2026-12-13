@@ -37,7 +37,7 @@ public class PedraVoragul : MonoBehaviour
 
             if (vidaElian != null)
             {
-                vidaElian.ReceberDano(dano);
+                vidaElian.ReceberDanoNaDirecao(dano, direcao.x);
             }
 
             Destroy(gameObject);

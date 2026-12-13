@@ -48,7 +48,7 @@ public class VoragulHitboxAtaque1 : MonoBehaviour
 
                 if (vida != null)
                 {
-                    vida.ReceberDano(dano);
+                    vida.ReceberDanoDeInimigo(dano, transform);
                 }
             }
         }

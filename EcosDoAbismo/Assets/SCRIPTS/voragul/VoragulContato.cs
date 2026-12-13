@@ -27,7 +27,7 @@ public class VoragulContato : MonoBehaviour
 
             if (vidaElian != null)
             {
-                vidaElian.ReceberDano(danoContato);
+                vidaElian.ReceberDanoDeInimigo(danoContato, transform);
 
                 podeDarDano = false;
                 Invoke(nameof(LiberarDano), tempoEntreDanos);

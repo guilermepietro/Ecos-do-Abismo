@@ -58,7 +58,7 @@ public class MongeHitboxAtaque : MonoBehaviour
 
         if (vida != null && !vida.EstaMorto)
         {
-            vida.ReceberDano(dano);
+            vida.ReceberDanoDeInimigo(dano, transform);
 
             jaCausouDano = true;
         }
