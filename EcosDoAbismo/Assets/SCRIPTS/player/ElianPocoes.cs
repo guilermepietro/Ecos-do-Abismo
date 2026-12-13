@@ -13,7 +13,7 @@ public class ElianPocoes : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textoQuantidade;
 
     [Header("HUD - Ascensao")]
-    [SerializeField] private Vector2 deslocamentoAscensao = new Vector2(105f, 0f);
+    [SerializeField] private Vector2 deslocamentoAscensao = new Vector2(75f, 0f);
     [SerializeField, Min(0.1f)] private float escalaAscensao = 1f;
     [SerializeField, Min(0f)] private float duracaoAvisoAscensao = 1.2f;
 
