@@ -12,6 +12,11 @@ public class ElianPocoes : MonoBehaviour
     [Header("HUD")]
     [SerializeField] private TextMeshProUGUI textoQuantidade;
 
+    [Header("HUD - Ascensao")]
+    [SerializeField] private Vector2 deslocamentoAscensao = new Vector2(75f, 0f);
+    [SerializeField, Min(0.1f)] private float escalaAscensao = 1f;
+    [SerializeField, Min(0f)] private float duracaoAvisoAscensao = 1.2f;
+
     public int QuantidadeAtual => quantidadeAtual;
     public bool TemPocao => quantidadeAtual > 0;
     public bool PodeColetar => quantidadeAtual < quantidadeMaxima;
@@ -30,6 +35,17 @@ public class ElianPocoes : MonoBehaviour
     private void Start()
     {
         CarregarQuantidade();
+
+        ElianBencaos bencaos = GetComponent<ElianBencaos>();
+        if (textoQuantidade != null && bencaos != null)
+        {
+            ElianHUDAscensao hud = GetComponent<ElianHUDAscensao>();
+            if (hud == null)
+                hud = gameObject.AddComponent<ElianHUDAscensao>();
+
+            hud.Inicializar(bencaos, textoQuantidade, deslocamentoAscensao,
+                escalaAscensao, duracaoAvisoAscensao);
+        }
     }
 
     // Coleta normal, mantida por compatibilidade
