@@ -25,7 +25,7 @@ public class CabecaDeChamaAtaque : MonoBehaviour
 
             if (vida != null)
             {
-                vida.ReceberDano(dano);
+                vida.ReceberDanoDeInimigo(dano, transform);
                 return;
             }
         }

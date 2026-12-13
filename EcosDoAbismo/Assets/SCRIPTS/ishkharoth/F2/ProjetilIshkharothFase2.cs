@@ -93,7 +93,7 @@ public class ProjetilIshkharothFase2 : MonoBehaviour
         if (vidaElian != null)
         {
             destruindo = true;
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoNaDirecao(dano, direcao.x);
             Destroy(gameObject);
             return;
         }

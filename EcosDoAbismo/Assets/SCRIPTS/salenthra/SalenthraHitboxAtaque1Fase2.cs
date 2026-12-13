@@ -35,7 +35,7 @@ public class SalenthraHitboxAtaque1Fase2 : MonoBehaviour
                     danoFinal = vidaSalenthra.CalcularDano(dano);
                 }
 
-                vidaElian.ReceberDano(danoFinal);
+                vidaElian.ReceberDanoDeInimigo(danoFinal, transform);
             }
         }
     }

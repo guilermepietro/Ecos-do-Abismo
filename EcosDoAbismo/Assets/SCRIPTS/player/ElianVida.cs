@@ -110,6 +110,25 @@ public class ElianVida : MonoBehaviour
         ProcessarDano(dano, null, false);
     }
 
+    public void ReceberDanoDeInimigo(int dano, Transform atacante)
+    {
+        if (atacante == null)
+        {
+            ReceberDano(dano);
+            return;
+        }
+
+        Transform origem = atacante;
+
+        for (Transform atual = atacante; atual != null; atual = atual.parent)
+        {
+            if (atual.CompareTag("Inimigo"))
+                origem = atual;
+        }
+
+        ReceberDanoDeOrigem(dano, origem.position);
+    }
+
     // Dano considerando a posicao de origem do ataque.
     public void ReceberDanoDeOrigem(
         int dano,

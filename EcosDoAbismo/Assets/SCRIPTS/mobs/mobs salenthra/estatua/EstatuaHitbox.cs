@@ -12,7 +12,7 @@ public class EstatuaHitbox : MonoBehaviour
 
             if (vida != null)
             {
-                vida.ReceberDano(dano);
+                vida.ReceberDanoDeInimigo(dano, transform);
             }
         }
     }

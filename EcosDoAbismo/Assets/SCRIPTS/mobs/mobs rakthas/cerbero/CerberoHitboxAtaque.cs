@@ -23,7 +23,7 @@ public class CerberoHitboxAtaque : MonoBehaviour
             ElianVida vidaElian = collision.GetComponent<ElianVida>();
 
             if (vidaElian != null)
-                vidaElian.ReceberDano(dano);
+                vidaElian.ReceberDanoDeInimigo(dano, transform);
         }
     }
 

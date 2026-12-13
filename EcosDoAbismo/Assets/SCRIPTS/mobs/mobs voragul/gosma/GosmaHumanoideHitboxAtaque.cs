@@ -23,11 +23,11 @@ public class GosmaHumanoideHitboxAtaque : MonoBehaviour
 
         if (vida != null && !vida.EstaMorto)
         {
-            vida.ReceberDano(dano);
+            vida.ReceberDanoDeInimigo(dano, transform);
         }
         if (vida != null && !vida.EstaMorto)
 {
-    vida.ReceberDano(dano);
+    vida.ReceberDanoDeInimigo(dano, transform);
 
     ataque.PararAoAcertar();
 }

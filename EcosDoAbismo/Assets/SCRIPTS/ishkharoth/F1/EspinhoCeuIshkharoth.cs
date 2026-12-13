@@ -87,7 +87,7 @@ public class EspinhoCeuIshkharoth : MonoBehaviour
         {
             destruindo = true;
 
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoNaDirecao(dano, 0f);
 
             Destroy(gameObject);
             return;

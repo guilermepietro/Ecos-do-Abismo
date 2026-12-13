@@ -30,7 +30,7 @@ if (vidaSalenthra != null)
     danoFinal = vidaSalenthra.CalcularDano(dano);
 }
 
-vidaElian.ReceberDano(danoFinal);
+vidaElian.ReceberDanoDeInimigo(danoFinal, transform);
 
             if (movimento != null)
             {

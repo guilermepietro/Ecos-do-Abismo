@@ -72,7 +72,7 @@ public class ChamaFusao : MonoBehaviour
         if (vidaElian != null)
         {
             atingiu = true;
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoNaDirecao(dano, direcao);
             Destroy(gameObject);
             return;
         }

@@ -28,7 +28,7 @@ public class RakthasRaioHitbox : MonoBehaviour
 
             if (vidaElian != null)
             {
-                vidaElian.ReceberDano(dano);
+                vidaElian.ReceberDanoDeInimigo(dano, transform);
             }
         }
     }
@@ -42,7 +42,7 @@ public class RakthasRaioHitbox : MonoBehaviour
 
         if (vidaElian != null)
         {
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoDeInimigo(dano, transform);
         }
     }
 }

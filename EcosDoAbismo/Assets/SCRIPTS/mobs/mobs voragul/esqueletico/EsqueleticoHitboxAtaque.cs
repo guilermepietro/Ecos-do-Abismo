@@ -26,7 +26,7 @@ public class EsqueleticoHitboxAtaque : MonoBehaviour
 
             if (vida != null && !vida.EstaMorto)
             {
-                vida.ReceberDano(dano);
+                vida.ReceberDanoDeInimigo(dano, transform);
                 return;
             }
         }

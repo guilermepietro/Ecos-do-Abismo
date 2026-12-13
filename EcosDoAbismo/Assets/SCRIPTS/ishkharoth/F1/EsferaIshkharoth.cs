@@ -171,7 +171,7 @@ public class EsferaIshkharoth : MonoBehaviour
 
         if (vidaElian != null)
         {
-            vidaElian.ReceberDano(dano);
+            vidaElian.ReceberDanoNaDirecao(dano, direcao.x);
             NotificarAfastamento();
             Destroy(gameObject);
             return;

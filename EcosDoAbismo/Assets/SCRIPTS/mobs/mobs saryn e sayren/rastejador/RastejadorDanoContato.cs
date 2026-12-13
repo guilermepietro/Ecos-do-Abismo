@@ -38,7 +38,7 @@ public class RastejadorDanoContato : MonoBehaviour
         if (Time.time < proximoDano)
             return;
 
-        vida.ReceberDano(dano);
+        vida.ReceberDanoDeInimigo(dano, transform);
 
         // NOVO: som da tentativa de ataque por contato
         if (audioMob != null)
