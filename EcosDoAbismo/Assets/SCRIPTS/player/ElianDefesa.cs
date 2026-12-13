@@ -15,6 +15,11 @@ public class ElianDefesa : MonoBehaviour
     [Header("Impacto do Escudo")]
     public float forcaKnockbackEscudo = 3f;
 
+    [Min(0.02f)]
+    public float tempoKnockbackEscudo = 0.15f;
+
+    private Coroutine rotinaImpactoEscudo;
+
     [Header("Escudo")]
     public int vidaMaximaEscudo = 50;
     private int vidaEscudo;
@@ -90,6 +95,12 @@ public class ElianDefesa : MonoBehaviour
 
     void FinalizarDefesa()
     {
+        if (rotinaImpactoEscudo != null)
+        {
+            CancelarImpactoEscudo();
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        }
+
         defendendo = false;
 
         animator.SetBool("Defendendo", false);
@@ -98,6 +109,11 @@ public class ElianDefesa : MonoBehaviour
     }
 
     public int ReceberDanoEscudo(int dano)
+    {
+        return ReceberDanoEscudo(dano, null);
+    }
+
+    public int ReceberDanoEscudo(int dano, float? direcaoEmpurrao)
     {
         if (!defendendo)
         {
@@ -109,7 +125,7 @@ public class ElianDefesa : MonoBehaviour
             audioEscudo.PlayOneShot(somBloqueio);
         }
 
-        ReceberImpactoEscudo();
+        ReceberImpactoEscudo(direcaoEmpurrao);
 
         vidaEscudo -= dano;
 
@@ -135,17 +151,64 @@ public class ElianDefesa : MonoBehaviour
 
     public void ReceberImpactoEscudo()
     {
-        float direcao =
-            spriteRenderer.flipX ? 1f : -1f;
+        ReceberImpactoEscudo(null);
+    }
+
+    private void ReceberImpactoEscudo(float? direcaoEmpurrao)
+    {
+        if (!defendendo)
+            return;
+
+        CancelarImpactoEscudo();
+
+        float direcao = spriteRenderer.flipX ? 1f : -1f;
+
+        if (direcaoEmpurrao.HasValue)
+        {
+            float valor = direcaoEmpurrao.Value;
+            direcao = Mathf.Abs(valor) < 0.001f
+                ? 0f
+                : Mathf.Sign(valor);
+        }
 
         rb.linearVelocity = new Vector2(
             direcao * forcaKnockbackEscudo,
             rb.linearVelocity.y
         );
+
+        rotinaImpactoEscudo = StartCoroutine(EncerrarImpactoEscudo());
+    }
+
+    private IEnumerator EncerrarImpactoEscudo()
+    {
+        yield return new WaitForSeconds(
+            Mathf.Max(0.02f, tempoKnockbackEscudo)
+        );
+
+        rotinaImpactoEscudo = null;
+
+        if (defendendo)
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+    }
+
+    // Cancela apenas o temporizador, sem interromper outro empurrao.
+    public void CancelarImpactoEscudo()
+    {
+        if (rotinaImpactoEscudo == null)
+            return;
+
+        StopCoroutine(rotinaImpactoEscudo);
+        rotinaImpactoEscudo = null;
     }
 
     public void QuebrarDefesa()
     {
+        if (rotinaImpactoEscudo != null)
+        {
+            CancelarImpactoEscudo();
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+        }
+
         defendendo = false;
         escudoDisponivel = false;
 

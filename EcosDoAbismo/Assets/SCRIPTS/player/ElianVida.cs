@@ -177,7 +177,7 @@ public class ElianVida : MonoBehaviour
             defesa != null &&
             defesa.EstaDefendendo())
         {
-            dano = defesa.ReceberDanoEscudo(dano);
+            dano = defesa.ReceberDanoEscudo(dano, direcaoEmpurrao);
 
             if (dano <= 0)
                 return;
@@ -461,6 +461,9 @@ public class ElianVida : MonoBehaviour
         if (EstaMorto)
             return;
 
+        if (defesa != null)
+            defesa.CancelarImpactoEscudo();
+
         movimento.podeMover = false;
 
         float direcao;
@@ -493,8 +496,18 @@ public class ElianVida : MonoBehaviour
             tempoBloqueioMovimento
         );
 
-        if (!EstaMorto)
+        if (EstaMorto)
+            yield break;
+
+        if (defesa != null && defesa.EstaDefendendo())
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            movimento.podeMover = false;
+        }
+        else
+        {
             movimento.podeMover = true;
+        }
     }
 
     public void Curar(int quantidade)
