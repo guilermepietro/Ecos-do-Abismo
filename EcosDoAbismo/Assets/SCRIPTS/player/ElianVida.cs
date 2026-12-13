@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -32,6 +31,9 @@ public class ElianVida : MonoBehaviour
     [Header("Dano")]
     public float forcaEmpurrao = 5f;
     public float forcaEmpurraoVertical = 4f;
+
+    [Min(0f)]
+    public float tempoBloqueioMovimento = 0.2f;
 
     private bool invencivel = false;
     private bool invencivelDash = false;
@@ -92,17 +94,58 @@ public class ElianVida : MonoBehaviour
         acumuladorDrenagem = 0f;
 
         valorVisualVida = 1f;
+
         AtualizarBarraVidaImediatamente();
     }
 
     void Update()
     {
         AtualizarBarraVidaSuave();
-
         AtualizarDrenagemSegundaExistencia();
     }
 
+    // Compatibilidade com os scripts antigos.
     public void ReceberDano(int dano)
+    {
+        ProcessarDano(dano, null, false);
+    }
+
+    // Dano considerando a posicao de origem do ataque.
+    public void ReceberDanoDeOrigem(
+        int dano,
+        Vector2 origem)
+    {
+        float direcao =
+            rb.worldCenterOfMass.x - origem.x;
+
+        ProcessarDano(dano, direcao, false);
+    }
+
+    // Dano com uma direcao definida pelo ataque.
+    public void ReceberDanoNaDirecao(
+        int dano,
+        float direcao)
+    {
+        ProcessarDano(dano, direcao, false);
+    }
+
+    // Dano por permanecer sobre um inimigo.
+    public void ReceberDanoContato(
+        int dano,
+        float direcao,
+        bool ignorarEscudo)
+    {
+        ProcessarDano(
+            dano,
+            direcao,
+            ignorarEscudo
+        );
+    }
+
+    private void ProcessarDano(
+        int dano,
+        float? direcaoEmpurrao,
+        bool ignorarEscudo)
     {
         if (EstaMorto)
             return;
@@ -111,7 +154,9 @@ public class ElianVida : MonoBehaviour
             return;
 
         // ESCUDO
-        if (defesa != null && defesa.EstaDefendendo())
+        if (!ignorarEscudo &&
+            defesa != null &&
+            defesa.EstaDefendendo())
         {
             dano = defesa.ReceberDanoEscudo(dano);
 
@@ -120,7 +165,8 @@ public class ElianVida : MonoBehaviour
         }
 
         // CANCELA ATAQUES INTERROMPIDOS PELO DANO
-        ElianAtaque ataque = GetComponent<ElianAtaque>();
+        ElianAtaque ataque =
+            GetComponent<ElianAtaque>();
 
         if (ataque != null)
         {
@@ -132,8 +178,7 @@ public class ElianVida : MonoBehaviour
         if (vidaAtual < 0)
             vidaAtual = 0;
 
-        // Impede a primeira morte fatal caso
-        // a Segunda Existencia esteja disponivel.
+        // SEGUNDA EXISTENCIA
         if (vidaAtual <= 0 &&
             TentarAtivarSegundaExistencia())
         {
@@ -141,7 +186,7 @@ public class ElianVida : MonoBehaviour
 
             animator.SetTrigger("RecebeuDano");
 
-            AplicarEmpurrao();
+            AplicarEmpurrao(direcaoEmpurrao);
 
             StartCoroutine(TempoInvencibilidade());
 
@@ -158,7 +203,7 @@ public class ElianVida : MonoBehaviour
 
         animator.SetTrigger("RecebeuDano");
 
-        AplicarEmpurrao();
+        AplicarEmpurrao(direcaoEmpurrao);
 
         StartCoroutine(TempoInvencibilidade());
 
@@ -204,7 +249,6 @@ public class ElianVida : MonoBehaviour
         if (!segundaExistenciaAtiva || EstaMorto)
             return;
 
-        // O Time.deltaTime respeita pausas e tutoriais.
         acumuladorDrenagem +=
             drenagemVidaPorSegundo * Time.deltaTime;
 
@@ -216,7 +260,6 @@ public class ElianVida : MonoBehaviour
 
         acumuladorDrenagem -= pontosPerdidos;
 
-        // A drenagem ignora escudo e invencibilidade.
         vidaAtual = Mathf.Max(
             0,
             vidaAtual - pontosPerdidos
@@ -241,7 +284,6 @@ public class ElianVida : MonoBehaviour
 
         EstaMorto = true;
 
-        // NOVO: libera os teletransportes.
         Teletransporte.LiberarBloqueio();
 
         segundaExistenciaAtiva = false;
@@ -257,9 +299,6 @@ public class ElianVida : MonoBehaviour
 
         Debug.Log("Elian morreu!");
 
-        // SEGURANCA:
-        // se o Animation Event FinalizarMorte nao for chamado,
-        // o renascimento ainda acontece.
         StartCoroutine(
             AguardarRenascimentoAutomatico()
         );
@@ -275,15 +314,14 @@ public class ElianVida : MonoBehaviour
             !renascimentoIniciado)
         {
             Debug.Log(
-                "Animation Event de morte nao iniciou o renascimento. " +
-                "Usando renascimento automatico."
+                "Animation Event de morte nao iniciou " +
+                "o renascimento. Usando renascimento automatico."
             );
 
             TentarIniciarRenascimento();
         }
     }
 
-    // Animation Event no final da animacao de morte
     public void FinalizarMorte()
     {
         if (!EstaMorto || renascimentoIniciado)
@@ -399,15 +437,28 @@ public class ElianVida : MonoBehaviour
         invencivel = false;
     }
 
-    void AplicarEmpurrao()
+    void AplicarEmpurrao(float? direcaoEmpurrao)
     {
         if (EstaMorto)
             return;
 
         movimento.podeMover = false;
 
-        float direcao =
-            spriteRenderer.flipX ? 1f : -1f;
+        float direcao;
+
+        if (direcaoEmpurrao.HasValue)
+        {
+            float valor = direcaoEmpurrao.Value;
+
+            direcao = Mathf.Abs(valor) < 0.001f
+                ? 0f
+                : Mathf.Sign(valor);
+        }
+        else
+        {
+            // Compatibilidade com ataques antigos.
+            direcao = spriteRenderer.flipX ? 1f : -1f;
+        }
 
         rb.linearVelocity = new Vector2(
             direcao * forcaEmpurrao,
@@ -419,7 +470,9 @@ public class ElianVida : MonoBehaviour
 
     IEnumerator LiberarMovimento()
     {
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSeconds(
+            tempoBloqueioMovimento
+        );
 
         if (!EstaMorto)
             movimento.podeMover = true;
@@ -438,8 +491,6 @@ public class ElianVida : MonoBehaviour
         Debug.Log(
             "Elian foi curado! Vida atual: " + vidaAtual
         );
-
-        // A cura NAO interrompe a drenagem.
     }
 
     void AtualizarBarraVidaSuave()
