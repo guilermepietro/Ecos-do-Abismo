@@ -5304,6 +5304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ElianDefesa
   forcaKnockbackEscudo: 4
+  tempoKnockbackEscudo: 0.15
   vidaMaximaEscudo: 100
   danoAoQuebrar: 5
   tempoRecargaEscudo: 2.5
